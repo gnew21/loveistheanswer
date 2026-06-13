@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Love Is The Answer — LITA</title>
+<meta name="description" content="Love Is The Answer. A new scripture by LITA. Close your eyes. Feel the beat. Be free." />
+<meta name="theme-color" content="#060311" />
+
+<!-- Open Graph so the Instagram link preview looks beautiful too -->
+<meta property="og:title" content="Love Is The Answer — LITA" />
+<meta property="og:description" content="This is the new scripture. And love is the new god. Close your eyes. Feel the beat. Be free." />
+<meta property="og:type" content="article" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..420&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --void:#060311;
+    --deep:#0d0a24;
+    --rose:#ff7aa8;
+    --gold:#ffd27a;
+    --lilac:#b9a6ff;
+    --text:#efe9f5;
+    --muted:#9b93b8;
+    --reading: 39rem;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+
+  body{
+    background:var(--void);
+    color:var(--text);
+    font-family:"Newsreader", Georgia, serif;
+    font-optical-sizing:auto;
+    line-height:1.72;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* ---------- Cosmic background layers ---------- */
+  #sky{
+    position:fixed; inset:0;
+    width:100%; height:100%;
+    z-index:-3;
+    display:block;
+  }
+  .nebula{
+    position:fixed; z-index:-2;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:.5;
+    pointer-events:none;
+    mix-blend-mode:screen;
+    will-change:transform;
+  }
+  .nebula.n1{
+    width:60vw; height:60vw; left:-15vw; top:-10vh;
+    background:radial-gradient(circle at center, rgba(255,122,168,.55), transparent 65%);
+    animation:drift1 34s ease-in-out infinite;
+  }
+  .nebula.n2{
+    width:55vw; height:55vw; right:-12vw; top:25vh;
+    background:radial-gradient(circle at center, rgba(185,166,255,.5), transparent 65%);
+    animation:drift2 42s ease-in-out infinite;
+  }
+  .nebula.n3{
+    width:48vw; height:48vw; left:10vw; bottom:-12vh;
+    background:radial-gradient(circle at center, rgba(255,210,122,.4), transparent 66%);
+    animation:drift3 50s ease-in-out infinite;
+  }
+  @keyframes drift1{ 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(6vw,4vh) scale(1.12)} }
+  @keyframes drift2{ 0%,100%{transform:translate(0,0) scale(1.05)} 50%{transform:translate(-5vw,-3vh) scale(.92)} }
+  @keyframes drift3{ 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(3vw,-5vh) scale(1.1)} }
+
+  /* a soft vignette to keep text legible over the glow */
+  .vignette{
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(6,3,17,.55) 78%, rgba(6,3,17,.9) 100%);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center;
+    padding:6vh 1.4rem 9vh;
+    position:relative;
+  }
+
+  .hero .eyebrow{
+    font-family:"Newsreader", serif;
+    text-transform:uppercase;
+    letter-spacing:.42em;
+    font-size:.74rem;
+    color:var(--muted);
+    margin-bottom:2.2rem;
+    opacity:0; animation:fadeUp 1.4s .3s ease forwards;
+  }
+
+  .hero h1{
+    font-family:"Fraunces", serif;
+    font-weight:340;
+    font-size:clamp(3.1rem, 12.5vw, 8.6rem);
+    line-height:.94;
+    letter-spacing:-.015em;
+    color:#fff;
+    text-shadow:0 0 34px rgba(255,210,122,.28), 0 0 70px rgba(255,122,168,.22);
+    animation:glow 5s ease-in-out infinite alternate;
+  }
+  .hero h1 .l1,.hero h1 .l2,.hero h1 .l3{ display:block; }
+  .hero h1 .l1{ opacity:0; animation:fadeUp 1.3s .45s ease forwards; }
+  .hero h1 .l2{ opacity:0; animation:fadeUp 1.3s .68s ease forwards; }
+  .hero h1 .l3{
+    opacity:0; animation:fadeUp 1.3s .9s ease forwards;
+    font-style:italic; font-weight:360;
+    background:linear-gradient(100deg,var(--gold),var(--rose) 55%,var(--lilac));
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:none;
+  }
+  @keyframes glow{
+    from{ text-shadow:0 0 30px rgba(255,210,122,.20), 0 0 60px rgba(255,122,168,.16); }
+    to{ text-shadow:0 0 42px rgba(255,210,122,.34), 0 0 90px rgba(255,122,168,.28); }
+  }
+
+  .hero .byline{
+    margin-top:1.8rem;
+    font-family:"Fraunces", serif;
+    font-style:italic;
+    font-weight:330;
+    font-size:clamp(1.05rem,3.4vw,1.4rem);
+    color:var(--text);
+    opacity:0; animation:fadeUp 1.3s 1.1s ease forwards;
+  }
+  .hero .byline span{ color:var(--gold); }
+
+  .epigraph{
+    max-width:30rem;
+    margin:3.2rem auto 0;
+    font-family:"Newsreader", serif;
+    font-style:italic;
+    font-size:clamp(1.02rem,2.7vw,1.22rem);
+    line-height:1.75;
+    color:#d9d2e6;
+    opacity:0; animation:fadeUp 1.6s 1.35s ease forwards;
+  }
+  .epigraph b{ font-style:normal; font-weight:440; color:#fff; }
+
+  .scrollcue{
+    position:absolute; bottom:3vh; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:.7rem;
+    color:var(--muted);
+    font-size:.66rem; letter-spacing:.34em; text-transform:uppercase;
+    opacity:0; animation:fadeIn 2s 2s ease forwards;
+  }
+  .scrollcue .dot{
+    width:1px; height:46px;
+    background:linear-gradient(var(--muted), transparent);
+    position:relative; overflow:hidden;
+  }
+  .scrollcue .dot::after{
+    content:""; position:absolute; top:-50%; left:0; width:100%; height:50%;
+    background:linear-gradient(var(--gold), transparent);
+    animation:fall 2.2s ease-in-out infinite;
+  }
+  @keyframes fall{ 0%{transform:translateY(-100%)} 60%,100%{transform:translateY(220%)} }
+
+  /* ---------- Reading body ---------- */
+  main{
+    position:relative;
+    max-width:var(--reading);
+    margin:0 auto;
+    padding:2rem 1.5rem 4rem;
+  }
+
+  .lede{
+    font-family:"Fraunces", serif;
+    font-weight:330;
+    font-size:clamp(1.5rem,5vw,2.05rem);
+    line-height:1.32;
+    letter-spacing:-.01em;
+    text-align:center;
+    color:#fff;
+    margin:5vh auto 6vh;
+    max-width:30rem;
+  }
+
+  section{ margin:0 0 1rem; }
+
+  h2{
+    font-family:"Fraunces", serif;
+    font-weight:380;
+    font-size:clamp(2rem,7vw,3.05rem);
+    line-height:1.05;
+    letter-spacing:-.02em;
+    color:#fff;
+    margin:3.2rem 0 1.6rem;
+    text-shadow:0 0 30px rgba(185,166,255,.18);
+  }
+  h2 em{ font-style:italic; color:var(--lilac); }
+
+  p{
+    font-size:clamp(1.08rem,2.9vw,1.2rem);
+    margin:0 0 1.45rem;
+    color:#e7e1ef;
+  }
+  p.tight{ margin-bottom:.55rem; }
+
+  .lead-in::first-letter{
+    font-family:"Fraunces", serif;
+    font-weight:420;
+    float:left;
+    font-size:3.7em;
+    line-height:.72;
+    padding:.06em .12em .02em 0;
+    color:var(--gold);
+  }
+
+  em{ color:#f3ecdf; }
+  strong, b{ font-weight:500; color:#fff; }
+
+  .stress{
+    font-family:"Fraunces", serif;
+    font-style:italic;
+    font-weight:340;
+    font-size:clamp(1.3rem,4.4vw,1.7rem);
+    line-height:1.4;
+    text-align:center;
+    color:#fff;
+    margin:2.4rem auto;
+    max-width:28rem;
+    text-shadow:0 0 30px rgba(255,122,168,.2);
+  }
+
+  /* celestial divider */
+  .divider{
+    display:flex; align-items:center; justify-content:center;
+    gap:.9rem; margin:3.6rem auto 1rem; opacity:.8;
+  }
+  .divider span{ width:3px; height:3px; border-radius:50%; background:var(--gold); box-shadow:0 0 8px var(--gold); }
+  .divider span:nth-child(2){ width:5px; height:5px; background:var(--rose); box-shadow:0 0 10px var(--rose); }
+  .divider span:nth-child(3){ width:3px; height:3px; background:var(--lilac); box-shadow:0 0 8px var(--lilac); }
+
+  /* ---------- Finale ---------- */
+  .finale{
+    min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; gap:2.6rem;
+    padding:12vh 1.5rem;
+    position:relative;
+  }
+  .heart{
+    width:128px; height:128px; position:relative;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .heart .core{
+    width:62px; height:62px; border-radius:50%;
+    background:radial-gradient(circle at 38% 34%, #fff, var(--rose) 42%, #d63f7e 100%);
+    box-shadow:0 0 40px rgba(255,122,168,.7), 0 0 90px rgba(255,122,168,.4);
+    /* 120 BPM = one beat every 0.5s */
+    animation:beat .5s ease-in-out infinite;
+  }
+  .heart .ring{
+    position:absolute; inset:0; border-radius:50%;
+    border:1px solid rgba(255,122,168,.5);
+    animation:pulse .5s ease-out infinite;
+  }
+  @keyframes beat{
+    0%,100%{ transform:scale(1); }
+    14%{ transform:scale(1.18); }
+    28%{ transform:scale(1.02); }
+    42%{ transform:scale(1.1); }
+  }
+  @keyframes pulse{
+    0%{ transform:scale(.55); opacity:.9; }
+    100%{ transform:scale(1.5); opacity:0; }
+  }
+
+  .finale .sign{
+    font-family:"Fraunces", serif;
+    font-weight:350;
+    font-size:clamp(1.4rem,5vw,2rem);
+    letter-spacing:.02em;
+    color:#fff;
+  }
+  .finale .sign em{
+    font-style:italic;
+    background:linear-gradient(100deg,var(--gold),var(--rose) 55%,var(--lilac));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .finale .free{
+    font-family:"Fraunces", serif;
+    font-style:italic;
+    font-weight:330;
+    font-size:clamp(1.5rem,6vw,2.6rem);
+    line-height:1.4;
+    color:var(--text);
+    text-shadow:0 0 36px rgba(255,210,122,.3);
+  }
+  .finale .free span{ display:block; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in{ opacity:1; transform:none; }
+
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(22px);} to{opacity:1; transform:none;} }
+  @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+
+  /* selection */
+  ::selection{ background:rgba(255,122,168,.32); color:#fff; }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition:none !important; }
+    .reveal{ opacity:1; transform:none; }
+    .nebula{ animation:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  @media (max-width:480px){
+    main{ padding:1rem 1.3rem 3rem; }
+    .lead-in::first-letter{ font-size:3.2em; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="sky"></canvas>
+<div class="nebula n1"></div>
+<div class="nebula n2"></div>
+<div class="nebula n3"></div>
+<div class="vignette"></div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <p class="eyebrow">A new scripture</p>
+  <h1>
+    <span class="l1">Love</span>
+    <span class="l2">Is The</span>
+    <span class="l3">Answer</span>
+  </h1>
+  <p class="byline">by <span>LITA</span></p>
+  <p class="epigraph">
+    This isn’t about me. This goes beyond me. This is for everyone.
+    <b>This is the new scripture. And love is the new god.</b>
+  </p>
+  <div class="scrollcue"><span>begin</span><span class="dot"></span></div>
+</header>
+
+<!-- ===================== BODY ===================== -->
+<main>
+
+  <p class="lede reveal">Why You Should Love To Live The Way You Were Intended To Live</p>
+
+  <section>
+    <p class="lead-in reveal">Okay. So let me ask you something.</p>
+    <p class="reveal">Who are you?</p>
+    <p class="reveal">No seriously. If someone walked up to you right now at a party and asked you that — who are you — what do you say?</p>
+    <p class="reveal">If you answer that question without 100% enthusiasm in your voice, without your whole face lighting up, without every single cell in your body behind it — then you are not living the life you were intended to live.</p>
+    <p class="reveal">What you do every day IS everything. That’s not a metaphor. That is the literal definition of everything. What you do each day is who you are. It is your life. And if what you do each day doesn’t make you want to skip down the street, click your fingers, smile at strangers, dance in the middle of the city — then something has gone wrong. Not with you. With the system you were handed.</p>
+    <p class="reveal">Here’s the thing. Humans everywhere, across every culture, every continent, every era — before technology, before the internet, before social media turned us all into anxious, scrolling, comparing, shrinking versions of ourselves — humans everywhere felt something. They felt this undeniable pull toward something bigger than themselves. And they all wrote about it. Scriptures. Stories. Songs. Art. All of them trying to capture the same feeling. All of them pointing at the same thing. Just calling it different names.</p>
+    <p class="reveal">Buddha. God. Allah. The Universe. Love.</p>
+    <p class="reveal">It’s all the same thing. If there’s a creator out there — and I think there is, because this life is too beautiful and too insane to be an accident — then we are all worshipping the same creator. We just never had the technology to realise it. But now we do. Now we are all connected. And if we can get on the same wavelength — the wavelength of love — we can finally move forward together as a race.</p>
+    <p class="reveal">That is the world we were intended to live in. Not this one. Not the dystopia we’ve built. The one where everyone is doing what they love, connected by that love, radiating it outward to everyone they meet.</p>
+    <p class="reveal">That world is possible. I know it is. And I’m going to tell you exactly how to get there.</p>
+  </section>
+
+  <div class="divider reveal"><span></span><span></span><span></span></div>
+
+  <section>
+    <h2 class="reveal">You Are God</h2>
+    <p class="reveal">Stop. Read that again.</p>
+    <p class="reveal">You. Are. God.</p>
+    <p class="reveal">Not in an arrogant way. In the most responsible, terrifying, beautiful way possible.</p>
+    <p class="reveal">To be god means to be all-loving. To be all-empathic. To act from love in every single interaction. To be so devoted to becoming yourself that you have no room left for anything less.</p>
+    <p class="reveal">Now here’s the thing about Adam and Eve. They failed a marshmallow test. You know the marshmallow test they give kids — the one where if you just wait, you get two marshmallows instead of one? Adam and Eve couldn’t wait. They saw the apple, they wanted it now, and now we’re all apparently paying for it. But here’s what I need you to understand:</p>
+    <p class="stress reveal">Their failure does not represent you.</p>
+    <p class="reveal">You don’t have to eat the apple. You get to choose. And what is the apple in 2025? It’s your phone. It’s the scroll. It’s the instant hit of dopamine that the smartest engineers in the world have specifically designed to be impossible to put down. They have wired it directly into your survival instincts. They have made it feel like life or death to keep looking. And we are all eating the apple every single day, all day, and wondering why we feel empty.</p>
+    <p class="reveal">Your phone is the devil. I’m not being dramatic. I’m being precise.</p>
+    <p class="reveal">But here’s the beautiful part — you can spit it out. Any time. Right now if you want.</p>
+    <p class="reveal">Because the god version of you — the version that was intended — that version does not need instant gratification. That version creates. That version feels. That version connects with actual humans in actual rooms and has actual conversations that change both people forever. That version skips down the street. That version closes their eyes on the dance floor and smiles because the music is moving through them like a heartbeat.</p>
+    <p class="reveal">Devotion is the opposite of instant gratification. Devotion is saying — I am going to do this thing I love, every single day, and I’m going to get so good at it that it becomes who I am. Not for money. Not for fame. For the act itself. For the love of the act.</p>
+    <p class="reveal">When you are devoted to something you love, you become god. Because you are creating. You are expressing. You are doing exactly what you were put here to do.</p>
+    <p class="reveal">Don’t accept that you are Adam and Eve. Don’t accept that instant gratification is your nature. That is a lie they told you to keep you scrolling. You are capable of so much more than that.</p>
+    <p class="stress reveal">You are god. Act like it.</p>
+  </section>
+
+  <div class="divider reveal"><span></span><span></span><span></span></div>
+
+  <section>
+    <h2 class="reveal">Emotional Essentialism</h2>
+    <p class="reveal">People are going to trigger you. People are going to misunderstand you. People are going to project their pain onto you, dismiss your ideas, tell you you’re too much, tell you to calm down, tell you that’s not how the world works.</p>
+    <p class="reveal">Let me tell you what’s actually happening when that occurs.</p>
+    <p class="reveal">That person has not seen the truth yet.</p>
+    <p class="reveal">That is it. That is the full explanation. They are not a bad person. They are not your enemy. They are a person who has been so shaped by their experiences — some of which were genuinely horrible, things they had no control over, things that broke them in ways they haven’t been able to fix yet — that they cannot yet see what you can see.</p>
+    <p class="reveal">And here is the most important thing I will say in this entire essay:</p>
+    <p class="stress reveal">Their inability to see it is not your problem to solve right now.</p>
+    <p class="reveal">Detach. Not coldly. Not unkindly. But with love and clarity, understand that your energy is sacred. The people who trigger you, who drain you, who pull you back into the old frequency — they are not ready yet. And that is okay. They will get there. But you cannot wait for them. You have to keep moving. You have to keep becoming.</p>
+    <p class="reveal">Emotional essentialism means you protect your emotional world like it is the most valuable thing you own. Because it is. Your emotional state is the lens through which you experience everything. If someone who doesn’t even understand who you are can blow up that lens with a single comment, a single look, a single dismissal — then you are not yet free.</p>
+    <p class="reveal">Freedom is when someone says something that would have destroyed you six months ago, and you just breathe, smile, and keep going.</p>
+    <p class="reveal">That is the goal. Not because you don’t feel it. But because you understand where it’s coming from. And you have enough love — for yourself and for them — to not let it stop you.</p>
+  </section>
+
+  <div class="divider reveal"><span></span><span></span><span></span></div>
+
+  <section>
+    <h2 class="reveal">Make The World A Better Place</h2>
+    <p class="reveal">Here is the most radical idea I have:</p>
+    <p class="stress reveal">What if we just all decided to be nice to each other?</p>
+    <p class="reveal">I know. I know how that sounds. But stay with me.</p>
+    <p class="reveal">Walking around Sydney the other day — I’m skipping, clicking my fingers, dancing a little, smiling at the bar staff, stopping to talk to a girl called Martha at the Ivy — and I look around and literally no one is smiling. No one. This entire city full of human beings, the most extraordinary creatures in the known universe, and everyone looks like they’re waiting for something terrible to happen.</p>
+    <p class="reveal">Why?</p>
+    <p class="reveal">Because social media has convinced us that the world is dangerous. That judgment is everywhere. That if you smile too big, dance too freely, say something too honest — someone will come for you. And they might. But here’s what I know: for every person who comes for you, there are ten people who see you skipping down the street and feel something crack open inside them. Something they forgot was there. Something that says — oh. Oh yeah. That’s what it’s supposed to feel like.</p>
+    <p class="reveal">You are not responsible for saving the world. But you are responsible for the energy you bring into every room.</p>
+    <p class="reveal">If we’re all filled with love, the world is a better place. Not eventually. Immediately. The moment you walk into a space radiating genuine warmth and curiosity and joy — that space changes. People feel it. They can’t help it. It’s biological. We are wired for connection. We are wired to feel each other.</p>
+    <p class="reveal">The person next to you who looks the most closed off, the most angry, the most checked out — they want to connect. They are just paralysed by fear. They have been hurt. They have been let down. They have been told so many times that vulnerability is weakness that they have built walls so thick they’ve forgotten what it feels like to let someone in.</p>
+    <p class="reveal">You can be the person who makes them feel safe enough to let one brick down.</p>
+    <p class="reveal">That is how you change the world. One brick. One conversation. One moment of genuine human connection at a time.</p>
+  </section>
+
+  <div class="divider reveal"><span></span><span></span><span></span></div>
+
+  <section>
+    <h2 class="reveal">Happiness Maximisation</h2>
+    <p class="reveal">I’m going to simplify the entire self-help industry for you right now.</p>
+    <p class="reveal">Two things. That’s it. Two things will make you happy.</p>
+    <p class="stress reveal">Devotion. And human connection.</p>
+    <p class="reveal">That’s the whole formula. That is everything every book, every podcast, every therapist, every guru has been trying to say for decades, dressed up in complicated language to justify the price tag.</p>
+    <p class="reveal">Find something you love. Do it every day. Not to get somewhere. Not to become something. For the love of the act itself. For the way it feels when you are so inside it that time disappears and you look up and three hours have passed and you are sweaty and tired and more alive than you have felt all week.</p>
+    <p class="reveal">That is devotion. And devotion leaks. When you are devoted to something you love, it changes the way you move through the world. You walk differently. You talk differently. You look people in the eye. You ask them what they love. You actually listen to the answer. And suddenly you are connected. Not because you tried to connect. Because love attracts love.</p>
+    <p class="reveal">The tutor I have at uni — she is just smiling the whole time. Genuinely, completely in love with what she teaches. And I don’t even care about the subject. I just sit there absorbing the secondary information, completely happy, just because I’m in the presence of someone doing exactly what they love. That energy is contagious. It is the most contagious thing on earth.</p>
+    <p class="reveal">You don’t need much. You really don’t. Once you are devoted to something and connected to people who love you — you realise you basically just need a mattress and a room. Everything else is noise. A shoe is a shoe. It doesn’t matter how much it costs or whose name is on it. It is still a shoe.</p>
+    <p class="reveal">But the way it feels to close your eyes and move your body to music that makes your heart want to explode? That is free. That has always been free. And it is worth more than anything money can buy.</p>
+  </section>
+
+  <div class="divider reveal"><span></span><span></span><span></span></div>
+
+  <section>
+    <h2 class="reveal">Relaxation</h2>
+    <p class="reveal">Real rest is not scrolling.</p>
+    <p class="reveal">I need you to hear that. Real rest — the kind that actually restores you, the kind your nervous system is desperately begging for — is not achieved by lying in bed consuming other people’s content for four hours before you sleep.</p>
+    <p class="reveal">Here is what is actually happening when you scroll. Your brain, which was built for a world where threats were physical and immediate — a predator, a rival, a storm — is being fed an endless stream of information designed to trigger your threat response. Every piece of content has been engineered by the smartest minds in Silicon Valley to make you feel like you need to keep watching. The outrage. The comparison. The fear of missing out. The highlight reels that make your life look small. Every single one of these is a survival signal firing in your ancient brain. Every single one of them is cortisol. Every single one of them is you, lying in bed, convinced you are resting, while your nervous system runs a marathon.</p>
+    <p class="reveal">This is mass indoctrination. I don’t say that to be dramatic. I say it because it is the literal mechanism. They found a way to plug directly into our survival instincts and monetise them. And we all consented to it because we didn’t know what it was.</p>
+    <p class="reveal">Now you know.</p>
+    <p class="reveal">Real relaxation is lying on the grass at night looking up at the stars and just surrendering. Just being there. No phone. No content. No one else’s thoughts in your head. Just you and the universe and this completely insane fact that you exist at all — that out of the infinite darkness, here you are, on this spinning rock, alive, breathing, with a heartbeat and a mind and the ability to feel love.</p>
+    <p class="reveal">If you can lie there and feel that — really feel it — a smile will come across your face that no reel has ever produced. And that smile comes from somewhere real. From somewhere deep. From the part of you that knows, without being told, that this is extraordinary.</p>
+    <p class="reveal">That is rest. That is restoration. And it is available to you every single night for free.</p>
+  </section>
+
+  <div class="divider reveal"><span></span><span></span><span></span></div>
+
+  <section>
+    <h2 class="reveal">Gratefulness</h2>
+    <p class="reveal">Go outside tonight. After you read this.</p>
+    <p class="reveal">Find somewhere you can see the sky. Lie down if you can. Look up.</p>
+    <p class="reveal">And just let yourself feel it. The size of it. The silence of it. The fact that every human who ever lived looked up at those same stars and felt exactly what you are feeling right now — this mix of insignificance and importance that doesn’t make logical sense but feels more true than anything.</p>
+    <p class="reveal">You are here. Right now. On the only planet we know of that has music and dancing and coffee and laughter and the feeling of someone you love putting their hand in yours.</p>
+    <p class="stress reveal">That is not nothing. That is everything.</p>
+    <p class="reveal">Gratefulness is not a practice you do in the morning with a journal, though that helps. Gratefulness is a fundamental orientation toward life. It is the decision — made fresh every single day — to notice what is here instead of fixating on what isn’t.</p>
+    <p class="reveal">The anxiously attached version of you is always in the future or the past. Always worrying about what you might lose or replaying what you already did. That version of you cannot feel gratitude because gratitude only exists right now.</p>
+    <p class="reveal">When you lie under the stars and surrender — when you let the size of the universe make your problems feel the right size — something shifts. The grip loosens. The noise quiets. And what’s left is just this: you are alive. You are here. And that is enough to smile about.</p>
+  </section>
+
+  <div class="divider reveal"><span></span><span></span><span></span></div>
+
+  <section>
+    <h2 class="reveal">Expression — <em>We Are All Shaped, and We Are All the Same</em></h2>
+    <p class="reveal">Here is the thing about the person who triggers you. The person who is cold, or cruel, or checked out, or defensive, or aggressive, or numb.</p>
+    <p class="reveal">They didn’t choose to be that way.</p>
+    <p class="reveal">Every single person you have ever met has been shaped by their experiences. Every wall someone has built was built because something hurt them. Every mask someone wears is covering a wound they don’t know how to show you yet. Every person who has ever lashed out at you was, at some point, someone who needed help and didn’t get it.</p>
+    <p class="reveal">This is not an excuse for bad behaviour. It is an explanation. And the difference between those two things is empathy.</p>
+    <p class="reveal">When you can look at someone who is hurting you and think — I wonder what happened to them — instead of — how dare they — you have achieved something that most people never manage. You have broken the cycle. Because hurt people hurt people. And loved people love people. And the only way to interrupt that chain is to be someone who responds to pain with curiosity instead of retaliation.</p>
+    <p class="reveal">We are all the same. I need you to actually believe that. Not as a nice idea. As a fact. We are made of the same stuff. We feel the same emotions. We want the same things — to be seen, to be heard, to matter, to love and be loved. The only difference between any of us is the set of experiences that shaped us. And once you achieve that level of empathy — once you genuinely understand that everyone is the way they are because of what they’ve been through — you don’t have to justify yourself to anyone anymore.</p>
+    <p class="stress reveal">You are free.</p>
+    <p class="reveal">And when you are free — when you are not constantly defending yourself or seeking approval or trying to make someone understand you who isn’t ready to understand yet — you can devote everything to your art. To your music. To your craft. To the thing you love.</p>
+    <p class="reveal">And that is where the real healing happens. Not in the explaining. In the creating.</p>
+    <p class="reveal">Listen to music that moves you. Make something. Build something. Express something. Because the world doesn’t need more content. It needs more people who are completely, unapologetically, courageously themselves.</p>
+    <p class="reveal">That is the revolution. It starts with you. And it spreads every time you close your eyes on the dance floor and smile.</p>
+  </section>
+
+  <div class="divider reveal"><span></span><span></span><span></span></div>
+
+  <section>
+    <h2 class="reveal">Be God</h2>
+    <p class="reveal">I said it at the start and I’ll say it again here because I need it to land.</p>
+    <p class="stress reveal">You are god.</p>
+    <p class="reveal">Not the god that judges. Not the god that punishes. The god that loves. All-loving. All-empathic. So full that it overflows into every room you walk into, every person you speak to, every piece of art you make.</p>
+    <p class="reveal">That is not arrogance. Arrogance is thinking you are better than someone else. This is the opposite. This is the understanding that we are all the same divine thing, and the only task — the only task — is to become that fully.</p>
+    <p class="reveal">Don’t accept that you are small. Don’t accept that you are broken. Don’t accept the version of yourself that was built by fear and comparison and the opinions of people who never took the time to understand you.</p>
+    <p class="reveal">Become all loving. Become all empathic. Try. That is the whole thing. Just try.</p>
+    <p class="reveal">Not everyone will get there tomorrow. Habits take time. A month, they say, to build a new pattern. And some days you will fail. Some days you will snap at someone you love, or spiral into your phone, or let someone else’s bad energy become yours. That is okay. That is human. Write it in your journal that night. Read it back. See yourself clearly. And wake up tomorrow and try again.</p>
+    <p class="reveal">Because trying is all any of us can do. And trying, done with love and consistency and devotion, will change everything.</p>
+  </section>
+
+  <div class="divider reveal"><span></span><span></span><span></span></div>
+
+  <section>
+    <h2 class="reveal">DO</h2>
+    <p class="reveal">Okay. We’re here. This is the call.</p>
+    <p class="stress reveal">Stop reading and do something.</p>
+    <p class="reveal">What would make you selfishly, completely, genuinely happy right now? Not what should make you happy. Not what you’ve been told to want. What actually lights something up inside you?</p>
+    <p class="reveal">Does it have a positive impact on the world? Or at least, does it not destroy anything?</p>
+    <p class="reveal">Then do it. Do nothing else. Do it today. Do it tomorrow. Do it until it is who you are.</p>
+    <p class="reveal">Fuck the system. I say that with love. The system was designed — whether intentionally or not — to keep you anxious, comparing, consuming, and too exhausted to ask the important questions. It was designed to make the grind feel noble and rest feel lazy and wanting more feel greedy and being yourself feel cringe.</p>
+    <p class="reveal">None of that is true.</p>
+    <p class="reveal">Life is not a hard grind with a reward at the end. Life IS the reward. Right now. This moment. This breath. This song. This conversation. This feeling.</p>
+    <p class="reveal">If you don’t know where to start — if you’ve been so far inside the system for so long that you genuinely don’t know what you love anymore — I have one instruction for you.</p>
+    <p class="reveal">Find music. Go somewhere private if you need to. Turn it up. Close your eyes. And just let your body move however it wants to move. (120+ bpm I’d recommend, if you want recommendations I have some goated tunes)</p>
+    <p class="reveal">Don’t think about how you look. Don’t perform it. Just feel it. The beat is the same frequency as your heartbeat. Your body already knows what to do. Let it.</p>
+    <p class="reveal">And when the smile comes — and it will come — that is the truth. That is the you that was always there underneath everything. That is the version of you that this essay was written for.</p>
+    <p class="stress reveal">That is love.</p>
+    <p class="stress reveal">That is the answer.</p>
+  </section>
+
+</main>
+
+<!-- ===================== FINALE ===================== -->
+<footer class="finale">
+  <div class="heart reveal"><div class="ring"></div><div class="core"></div></div>
+  <p class="sign reveal">LITA — <em>Love Is The Answer</em></p>
+  <p class="free reveal">
+    <span>Close your eyes.</span>
+    <span>Feel the beat.</span>
+    <span>Be free.</span>
+  </p>
+</footer>
+
+<script>
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Scroll reveal ---------- */
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+    items.forEach(el=>io.observe(el));
+  } else {
+    items.forEach(el=>el.classList.add('in'));
+  }
+
+  /* ---------- Starfield ---------- */
+  const canvas = document.getElementById('sky');
+  const ctx = canvas.getContext('2d');
+  let w, h, dpr, stars = [], shooting = null, raf;
+
+  function size(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    makeStars();
+  }
+
+  function makeStars(){
+    const density = (w*h) / 6500;
+    const count = Math.max(70, Math.min(320, Math.floor(density)));
+    const tints = ['255,255,255','255,210,122','185,166,255','255,122,168'];
+    stars = [];
+    for(let i=0;i<count;i++){
+      stars.push({
+        x:Math.random()*w, y:Math.random()*h,
+        r:Math.random()*1.5 + .3,
+        base:Math.random()*.5 + .3,
+        tw:Math.random()*Math.PI*2,
+        sp:Math.random()*.018 + .004,
+        drift:Math.random()*.04 + .01,
+        c:tints[Math.random()<.78 ? 0 : 1 + Math.floor(Math.random()*3)]
+      });
+    }
+  }
+
+  function maybeShoot(){
+    if(shooting || Math.random() > .004) return;
+    const fromLeft = Math.random() < .5;
+    shooting = {
+      x: fromLeft ? -40 : w+40,
+      y: Math.random()*h*0.5,
+      vx: (fromLeft ? 1 : -1) * (6 + Math.random()*4),
+      vy: 2.4 + Math.random()*1.6,
+      life: 1
+    };
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    for(const s of stars){
+      s.tw += s.sp;
+      const a = s.base + Math.sin(s.tw)*0.35;
+      s.y += s.drift;
+      if(s.y > h+2){ s.y = -2; s.x = Math.random()*w; }
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba('+s.c+','+Math.max(0,a).toFixed(3)+')';
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+      ctx.fill();
+      if(s.r > 1.2){
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba('+s.c+','+(a*0.08).toFixed(3)+')';
+        ctx.arc(s.x, s.y, s.r*3.2, 0, Math.PI*2);
+        ctx.fill();
+      }
+    }
+    maybeShoot();
+    if(shooting){
+      const sObj = shooting;
+      const tailX = sObj.x - sObj.vx*5, tailY = sObj.y - sObj.vy*5;
+      const grad = ctx.createLinearGradient(tailX, tailY, sObj.x, sObj.y);
+      grad.addColorStop(0,'rgba(255,210,122,0)');
+      grad.addColorStop(1,'rgba(255,255,255,'+(sObj.life*0.9)+')');
+      ctx.strokeStyle = grad; ctx.lineWidth = 1.6; ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(tailX,tailY); ctx.lineTo(sObj.x,sObj.y); ctx.stroke();
+      sObj.x += sObj.vx; sObj.y += sObj.vy; sObj.life -= 0.012;
+      if(sObj.x < -60 || sObj.x > w+60 || sObj.y > h+60 || sObj.life <= 0) shooting = null;
+    }
+    raf = requestAnimationFrame(draw);
+  }
+
+  function staticStars(){
+    ctx.clearRect(0,0,w,h);
+    for(const s of stars){
+      ctx.beginPath();
+      ctx.fillStyle='rgba('+s.c+','+(s.base+0.2).toFixed(3)+')';
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
+    }
+  }
+
+  size();
+  if(reduce){ staticStars(); } else { draw(); }
+
+  let rt;
+  window.addEventListener('resize', ()=>{
+    clearTimeout(rt);
+    rt = setTimeout(()=>{ cancelAnimationFrame(raf); size(); if(reduce){ staticStars(); } else { draw(); } }, 150);
+  });
+
+  /* pause animation when tab hidden (saves battery on phones) */
+  document.addEventListener('visibilitychange', ()=>{
+    if(reduce) return;
+    if(document.hidden){ cancelAnimationFrame(raf); }
+    else { draw(); }
+  });
+})();
+</script>
+</body>
+</html>
